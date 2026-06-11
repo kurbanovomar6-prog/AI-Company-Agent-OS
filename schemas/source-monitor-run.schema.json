@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source Monitor Run",
+  "description": "Run result for deterministic source monitoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "source_id",
+    "regulator",
+    "official_url",
+    "fetch_method",
+    "fetched_at",
+    "http_status",
+    "status",
+    "previous_hash",
+    "current_hash",
+    "normalized_length",
+    "content_quality_score",
+    "error",
+    "retry_count",
+    "evidence_record_id",
+    "human_review_required"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "regulator": {
+      "type": "string"
+    },
+    "official_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "fetch_method": {
+      "enum": [
+        "http",
+        "browser",
+        "pdf",
+        "manual"
+      ]
+    },
+    "fetched_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "http_status": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "FIRST_SEEN",
+        "UNCHANGED",
+        "CHANGED",
+        "FAILED",
+        "QUALITY_DROP",
+        "SOURCE_STRUCTURE_CHANGED"
+      ]
+    },
+    "previous_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "current_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "normalized_length": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "content_quality_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retry_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "evidence_record_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "human_review_required": {
+      "type": "boolean"
+    },
+    "sample_notice": {
+      "type": "string"
+    }
+  }
+}

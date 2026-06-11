@@ -1,0 +1,41 @@
+{
+  "lead_id": "lead_sample_fake_001",
+  "company": {
+    "name": "Sample Compliance Company",
+    "website": "https://example.invalid/sample-company"
+  },
+  "segment": "VASP",
+  "jurisdiction": "UAE",
+  "contact": {
+    "name": "Sample Person",
+    "title": "Head of Compliance",
+    "contact_url": "https://example.invalid/sample-person"
+  },
+  "source_urls": [
+    "https://example.invalid/sample-company"
+  ],
+  "qualification": {
+    "status": "research_needed",
+    "score": 60,
+    "reason": "SAMPLE / FAKE lead for format only."
+  },
+  "buying_triggers": [
+    "SAMPLE / FAKE source readiness need"
+  ],
+  "pains": [
+    "Manual monitoring burden"
+  ],
+  "objections": [
+    "Needs proof of official-source evidence"
+  ],
+  "personalization_facts": [
+    "SAMPLE / FAKE fact only"
+  ],
+  "outreach_status": "not_started",
+  "review": {
+    "human_review_required": false,
+    "review_status": "not_required",
+    "review_reason": "Sample only."
+  },
+  "sample_notice": "SAMPLE / FAKE DATA - not a real lead"
+}

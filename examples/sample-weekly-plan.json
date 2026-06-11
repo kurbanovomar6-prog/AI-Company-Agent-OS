@@ -1,0 +1,46 @@
+{
+  "week_of": "2026-06-15",
+  "top_3_outcomes": [
+    {
+      "outcome": "SAMPLE / FAKE confirm source pack",
+      "owner": "Founder",
+      "deadline": "Friday",
+      "review_criteria": "Two sources selected."
+    },
+    {
+      "outcome": "SAMPLE / FAKE evidence brief",
+      "owner": "Founder",
+      "deadline": "Friday",
+      "review_criteria": "Schema-valid sample exists."
+    },
+    {
+      "outcome": "SAMPLE / FAKE lead review",
+      "owner": "Founder",
+      "deadline": "Friday",
+      "review_criteria": "Five sample leads reviewed."
+    }
+  ],
+  "daily_plan": {
+    "Monday": "Plan",
+    "Tuesday": "Evidence",
+    "Wednesday": "Brief",
+    "Thursday": "Leads",
+    "Friday": "Review"
+  },
+  "do_not_do": [
+    "Do not add active agents."
+  ],
+  "risks": [
+    "No customer signal."
+  ],
+  "blockers": [
+    "Real source data not yet verified."
+  ],
+  "review_criteria": [
+    "Three outcomes only."
+  ],
+  "memory_updates": [
+    "Update weekly-reviews.md"
+  ],
+  "sample_notice": "SAMPLE / FAKE DATA - example only"
+}

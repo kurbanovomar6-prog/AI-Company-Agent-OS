@@ -1,0 +1,30 @@
+# Reference extract archives — third-party content, not part of this project
+.reference_extracts/
+.reference_review_extracts/
+.reference_v2_extracts/
+.reference_v3_extracts/
+
+# Build and dist artifacts
+dist/
+
+# Local planning reports
+planning-reports/
+
+# Secrets
+.env
+.env.*
+
+# macOS system files
+.DS_Store
+__MACOSX/
+
+# Local backups
+AI-Company-Agent-OS_BACKUP*/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Zip archives
+*.zip

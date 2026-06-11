@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence Record",
+  "description": "Immutable evidence record for official-source monitoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "record_status",
+    "source",
+    "run",
+    "content",
+    "change",
+    "files",
+    "integrity",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^evr_[a-zA-Z0-9_-]+$"
+    },
+    "record_status": {
+      "enum": [
+        "pending",
+        "complete",
+        "integrity_error",
+        "blocked"
+      ]
+    },
+    "sample_notice": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "regulator",
+        "official_url",
+        "source_name"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regulator": {
+          "type": "string"
+        },
+        "official_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_name": {
+          "type": "string"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "timestamp",
+        "status"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "FIRST_SEEN",
+            "UNCHANGED",
+            "CHANGED",
+            "FAILED",
+            "QUALITY_DROP",
+            "SOURCE_STRUCTURE_CHANGED"
+          ]
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current_hash",
+        "normalized_current_path",
+        "raw_content_path"
+      ],
+      "properties": {
+        "previous_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "current_hash": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "raw_content_path": {
+          "type": "string"
+        },
+        "normalized_current_path": {
+          "type": "string"
+        },
+        "normalized_previous_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diff_path",
+        "summary",
+        "lines_added",
+        "lines_removed"
+      ],
+      "properties": {
+        "diff_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "lines_added": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lines_removed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_path",
+        "raw_path",
+        "normalized_path"
+      ],
+      "properties": {
+        "snapshot_path": {
+          "type": "string"
+        },
+        "raw_path": {
+          "type": "string"
+        },
+        "normalized_path": {
+          "type": "string"
+        },
+        "previous_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "diff_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hash_verified",
+        "integrity_status",
+        "verified_at"
+      ],
+      "properties": {
+        "hash_verified": {
+          "type": "boolean"
+        },
+        "integrity_status": {
+          "enum": [
+            "VERIFIED",
+            "FAILED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_review_required",
+        "review_status",
+        "review_reason"
+      ],
+      "properties": {
+        "human_review_required": {
+          "type": "boolean"
+        },
+        "review_status": {
+          "enum": [
+            "not_required",
+            "pending",
+            "approved",
+            "blocked"
+          ]
+        },
+        "review_reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

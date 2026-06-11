@@ -1,0 +1,36 @@
+{
+  "brief_id": "brief_sample_fake_001",
+  "evidence_record_id": "evr_sample_fake_001",
+  "source": {
+    "source_id": "sample-vara",
+    "regulator": "VARA",
+    "official_url": "https://example.invalid/sample-official-source",
+    "source_name": "SAMPLE / FAKE official source"
+  },
+  "risk_level": "Medium",
+  "risk_score": 55,
+  "confidence": 70,
+  "score_breakdown": [
+    "SAMPLE / FAKE tier factor",
+    "SAMPLE / FAKE obligation-like wording"
+  ],
+  "affected_entities": [
+    "VASP",
+    "compliance team",
+    "legal team"
+  ],
+  "what_changed": "SAMPLE / FAKE source text changed for format demonstration only.",
+  "why_it_matters": "SAMPLE / FAKE explanation; not a real regulatory assessment.",
+  "suggested_next_steps": [
+    "Review official source when using real data.",
+    "Confirm evidence integrity before client use."
+  ],
+  "ambiguity_notes": [
+    "SAMPLE / FAKE example only."
+  ],
+  "requires_human_review": true,
+  "human_review_reason": "Sample data cannot be customer-facing.",
+  "disclaimer": "For monitoring and information purposes only. Not legal advice.",
+  "brief_markdown": "# SAMPLE / FAKE Brief\n\nNot a real regulatory update.",
+  "sample_notice": "SAMPLE / FAKE DATA - not a real brief"
+}

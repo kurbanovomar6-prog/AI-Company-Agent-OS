@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lead Record",
+  "description": "Source-backed B2B lead record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lead_id",
+    "company",
+    "segment",
+    "jurisdiction",
+    "contact",
+    "source_urls",
+    "qualification",
+    "buying_triggers",
+    "pains",
+    "objections",
+    "personalization_facts",
+    "outreach_status",
+    "review"
+  ],
+  "properties": {
+    "lead_id": {
+      "type": "string"
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "website"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "segment": {
+      "enum": [
+        "VASP",
+        "fintech",
+        "payment company",
+        "compliance consultant",
+        "legal/compliance team",
+        "regulated startup",
+        "other"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "title",
+        "contact_url"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "contact_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "source_urls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "score",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "qualified",
+            "research_needed",
+            "disqualified"
+          ]
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "buying_triggers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "objections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "personalization_facts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "outreach_status": {
+      "enum": [
+        "not_started",
+        "drafted",
+        "reviewed",
+        "sent",
+        "replied",
+        "closed"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_review_required",
+        "review_status",
+        "review_reason"
+      ],
+      "properties": {
+        "human_review_required": {
+          "type": "boolean"
+        },
+        "review_status": {
+          "enum": [
+            "not_required",
+            "pending",
+            "approved",
+            "blocked"
+          ]
+        },
+        "review_reason": {
+          "type": "string"
+        }
+      }
+    },
+    "sample_notice": {
+      "type": "string"
+    }
+  }
+}
